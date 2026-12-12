@@ -1317,6 +1317,7 @@
     position: fixed;
     inset: 0;
     z-index: 60;
+    background: #3E0610;
     transition: opacity 0.9s ease, visibility 0.9s;
   }
 
@@ -1330,6 +1331,13 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    transition: opacity 0.5s ease;
+  }
+
+  /* Until the lettering is stitched in, show plain velvet only (no half-drawn curtain) */
+  .curtain:not(.is-ready) .curtain__gl,
+  .curtain:not(.is-ready) .curtain__centre {
+    opacity: 0;
   }
 
   .drape {
@@ -1345,7 +1353,7 @@
 
   .drape--left { left: 0; transform-origin: left; }
   .drape--right { right: 0; transform-origin: right; }
-  .has-gl .drape { display: none; }
+  .curtain:not(.no-gl) .drape { display: none; }
   .is-open .drape { transform: scaleX(0.06); }
 
   /* Only the bow sits on top. The lettering is embroidered into the velvet itself
@@ -1378,7 +1386,7 @@
     margin-bottom: 22px;
   }
 
-  .has-gl .curtain__centre .name {
+  .curtain:not(.no-gl) .curtain__centre .name {
     display: none;
   }
 
@@ -6222,6 +6230,25 @@
   let timers = [];
   let velvet = null;
   let curtainStitch = null;
+  let readyQueue = [];
+  let skipped = false;
+
+  // The real curtain is shown (and the opening may begin) only once it is fully drawn.
+  function markReady() {
+    if (curtainEl.classList.contains("is-ready")) return;
+    curtainEl.classList.add("is-ready");
+    const queued = readyQueue;
+    readyQueue = [];
+    queued.forEach(function (fn) { fn(); });
+  }
+
+  function whenReady(fn) {
+    if (curtainEl.classList.contains("is-ready")) fn(); else readyQueue.push(fn);
+  }
+
+  // Safety: never keep the visitor waiting on a blank velvet screen
+  setTimeout(markReady, 1800);
+
   try {
     velvet = new VelvetCurtain(document.getElementById("curtainGl"), { openMs: SETTINGS.CURTAIN_FIRST_MS });
     if (velvet.ok) {
@@ -6235,6 +6262,8 @@
           { text: "DELICACIES", font: '500 {s}px Cormorant, serif', size: function (w) { return Math.max(13, Math.min(19, w * 0.04)); }, y: 0.455, spacing: 0.5, maxW: 0.66, thread: 0.3 },
           { text: "Exceptional taste, regal experience", font: 'italic 300 {s}px Cormorant, serif', size: function (w) { return Math.max(13, Math.min(18, w * 0.04)); }, y: 0.5, spacing: 0.06, maxW: 0.74, thread: 0.3 }
         ]);
+        // let the lettering paint one frame, then reveal the curtain
+        requestAnimationFrame(function () { requestAnimationFrame(markReady); });
       };
       curtainStitch = stitch;
       if (document.fonts && document.fonts.load) {
@@ -6247,10 +6276,14 @@
       }
     } else {
       velvet = null;
+      curtainEl.classList.add("no-gl");
+      markReady();
     }
   } catch (error) {
     console.warn("Curtain fell back to CSS:", error);
     velvet = null;
+    curtainEl.classList.add("no-gl");
+    markReady();
   }
 
   function finishCurtain() {
@@ -6275,6 +6308,7 @@
   }
 
   function skipCurtain() {
+    skipped = true;
     timers.forEach(clearTimeout);
     timers = [];
     body.classList.add("is-untying", "is-open");
@@ -6290,7 +6324,9 @@
       return;
     }
     const seen = visitedBefore();
-    timers.push(setTimeout(function () { openCurtain(seen); }, seen ? 120 : SETTINGS.BOW_HOLD_MS));
+    timers.push(setTimeout(function () {
+      whenReady(function () { if (!skipped) openCurtain(seen); });
+    }, seen ? 120 : SETTINGS.BOW_HOLD_MS));
   }
 
   curtainEl.addEventListener("click", skipCurtain);
