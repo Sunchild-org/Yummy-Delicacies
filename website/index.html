@@ -924,9 +924,10 @@
   }
 
   .input:focus {
-    outline: none;
+    outline: 2px solid var(--brass-text);
+    outline-offset: 2px;
     border-color: var(--crimson);
-    box-shadow: 0 0 0 3px rgba(122, 14, 28, 0.1);
+    box-shadow: 0 0 0 3px rgba(122, 14, 28, 0.35);
   }
 
   .hint {
@@ -1406,8 +1407,29 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--brass);
+    outline: 2px solid var(--brass-text);
     outline-offset: 3px;
+    box-shadow: 0 0 0 5px rgba(255, 255, 255, 0.55);
+  }
+
+  /* Skip link: hidden until a keyboard user reaches it */
+  .skip-link {
+    position: fixed;
+    left: 12px;
+    top: -60px;
+    z-index: 9999;
+    padding: 13px 18px;
+    min-height: 44px;
+    background: var(--crimson-deep);
+    color: #fff;
+    font: 600 14px var(--sans);
+    letter-spacing: 0.04em;
+    border-radius: 10px;
+    text-decoration: none;
+  }
+
+  .skip-link:focus {
+    top: 12px;
   }
 
   /* Wider screens */
@@ -3263,6 +3285,7 @@
 </style>
 </head>
 <body class="is-locked">
+<a class="skip-link" href="#top">Skip to content</a>
 
 <!-- ===================== THE CURTAIN ===================== -->
 <div class="curtain" id="curtain" aria-hidden="true">
@@ -3319,7 +3342,7 @@
   </nav>
 </header>
 
-<main id="top">
+<main id="top" tabindex="-1">
 
   <!-- ===================== HERO ===================== -->
   <section class="hero">
