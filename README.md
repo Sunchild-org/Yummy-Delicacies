@@ -2,7 +2,7 @@
 
 Single-page site for Yummy Delicacies (event catering and fresh bakes, Ogba, Lagos). Built by Sunchild.
 
-- `the site itself sits at the top of this repo (index.html, icons, share image, robots, sitemap, _headers, images/). Host the repo root.
+- The site itself sits at the top of this repo (index.html, icons, share image, robots, sitemap, _headers, images/). Host the repo root.
 - `guides/` has the Edit and Launch Guide, the owner's Content Checklist, the Photo Shoot Guide and the Enquiry Saving Setup Guide (PDF).
 - `enquiries/Code.gs` saves enquiries to a Google Sheet (Google Apps Script).
 
