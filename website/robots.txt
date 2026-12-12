@@ -1,0 +1,5 @@
+# REPLACE-WITH-YOUR-DOMAIN: put the real web address in the Sitemap line before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://REPLACE-WITH-YOUR-DOMAIN/sitemap.xml

@@ -1,0 +1,16 @@
+# Security and caching rules for Vercel-style or Cloudflare-style hosts.
+# (On Vercel, copy these into vercel.json under "headers" if the host ignores this file.)
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/images/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/icon-*.png
+  Cache-Control: public, max-age=31536000, immutable
+
+/share.jpg
+  Cache-Control: public, max-age=86400
