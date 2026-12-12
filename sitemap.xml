@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- REPLACE-WITH-YOUR-DOMAIN: put the real web address below before launch. -->
+<!-- sunchild-org.github.io/Yummy-Delicacies: put the real web address below before launch. -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://REPLACE-WITH-YOUR-DOMAIN/</loc>
+    <loc>https://sunchild-org.github.io/Yummy-Delicacies/</loc>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>

@@ -1,5 +1,5 @@
-# REPLACE-WITH-YOUR-DOMAIN: put the real web address in the Sitemap line before launch.
+# sunchild-org.github.io/Yummy-Delicacies: put the real web address in the Sitemap line before launch.
 User-agent: *
 Allow: /
 
-Sitemap: https://REPLACE-WITH-YOUR-DOMAIN/sitemap.xml
+Sitemap: https://sunchild-org.github.io/Yummy-Delicacies/sitemap.xml
