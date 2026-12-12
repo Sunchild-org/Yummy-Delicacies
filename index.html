@@ -6331,6 +6331,15 @@
 
   curtainEl.addEventListener("click", skipCurtain);
 
+  // Keyboard: Escape, Enter or Space skips the opening while the curtain is still up
+  document.addEventListener("keydown", function (e) {
+    if (curtainEl.classList.contains("is-gone") || skipped) return;
+    if (e.key === "Escape" || e.key === "Enter" || e.key === " ") {
+      e.preventDefault();
+      skipCurtain();
+    }
+  });
+
   window.addEventListener("resize", function () {
     if (velvet && !curtainEl.classList.contains("is-gone")) velvet.resize();
   });
